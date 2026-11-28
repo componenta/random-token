@@ -74,6 +74,7 @@ final class RandomToken
             && strspn($token, self::HEX_ALPHABET) === $length;
     }
 
+    /** @phpstan-assert positive-int $bytes */
     private static function assertByteCount(int $bytes): void
     {
         // Both encodings must fit in a PHP string. Allocation limits can be
