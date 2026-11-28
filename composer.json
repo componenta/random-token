@@ -34,6 +34,11 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true
+        },
+        "audit": {
+            "ignore-abandoned": {
+                "doctrine/annotations": "Transitive development-only PHPBench 1.7 dependency; benchmarks use PHP attributes. Security advisory checks remain enabled."
+            }
         }
     },
     "extra": {
