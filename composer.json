@@ -23,7 +23,7 @@
     },
     "scripts": {
         "test": "@php vendor/bin/pest --configuration=phpunit.xml.dist",
-        "analyse": "@php vendor/bin/phpstan analyse src --level=max --no-progress",
+        "analyse": "@php vendor/bin/phpstan analyse src tests --level=max --no-progress",
         "bench": "@php vendor/bin/phpbench run --report=aggregate",
         "check": [
             "@test",
@@ -43,7 +43,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "1.1.x-dev"
         }
     },
     "minimum-stability": "stable"

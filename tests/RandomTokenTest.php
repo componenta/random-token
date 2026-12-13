@@ -23,6 +23,10 @@ it('generates exact entropy-sized representations', function (int $bytes): void 
     $base64 = RandomToken::generateBase64Url($bytes);
     $hex = RandomToken::generateHex($bytes);
     $decoded = base64_decode(strtr($base64, '-_', '+/'), true);
+    $hexBytes = hex2bin($hex);
+    if ($decoded === false || $hexBytes === false) {
+        throw new UnexpectedValueException('Generated tokens must decode to binary strings.');
+    }
 
     expect(RandomToken::matchesBase64Url($base64, $bytes))->toBeTrue()
         ->and($decoded)->toBeString()
@@ -30,7 +34,7 @@ it('generates exact entropy-sized representations', function (int $bytes): void 
         ->and(RandomToken::encodeBase64Url($decoded))->toBe($base64)
         ->and(RandomToken::matchesHex($hex, $bytes))->toBeTrue()
         ->and(strlen($hex))->toBe($bytes * 2)
-        ->and(strlen(hex2bin($hex)))->toBe($bytes);
+        ->and(strlen($hexBytes))->toBe($bytes);
 })->with([1, 2, 3, 4, 15, 16, 17, 31, 32, 33, 64, 257]);
 
 it('uses 32 random bytes by default and does not reuse generated values', function (): void {
